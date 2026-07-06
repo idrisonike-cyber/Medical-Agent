@@ -1,5 +1,15 @@
 # Medical Insights Agents (LangGraph)
 
+[![Live demo](https://img.shields.io/badge/live%20demo-medical--insights--agents.onrender.com-2ea44f?logo=render&logoColor=white)](https://medical-insights-agents.onrender.com)
+[![Status](https://img.shields.io/website?url=https%3A%2F%2Fmedical-insights-agents.onrender.com%2Fapi%2Fhealth&up_message=online&down_message=sleeping&label=service)](https://medical-insights-agents.onrender.com/api/health)
+[![Deploy to Render](https://img.shields.io/badge/deploy-Render-46E3B7?logo=render&logoColor=white)](https://render.com/deploy?repo=https://github.com/idrisonike-cyber/Medical-Agent)
+![Python](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/react-18-61dafb?logo=react&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1.x-000000)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
+
+> 🔗 **Live demo:** https://medical-insights-agents.onrender.com &nbsp;·&nbsp; free-tier: first load after ~15 min idle takes 30–60s to wake. Mock data only.
+
 A production-grade, multi-agent system that turns raw medical data into personalised,
 plain-language insights for three stakeholders — **patients** (lifestyle guidance),
 **insurers** (risk & utilisation summaries), and **hospitals** (clinical decision
