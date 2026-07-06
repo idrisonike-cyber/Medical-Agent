@@ -18,26 +18,31 @@ Files that make this work:
 
 Render deploys from a Git repo, so it needs to be on GitHub first.
 
+> ✅ Already done for this repo — it's live at
+> **https://github.com/idrisonike-cyber/Medical-Agent**. Future changes are just:
+> `git add -A; git commit -m "..."; git push`.
+
 ```powershell
-# create a repo on github.com (e.g. "medical-insights-agents"), then:
-git add .
+# (reference) how this repo was first pushed:
+git init
+git add -A
 git commit -m "Add web UI + Docker/Render deploy"
 git branch -M main
-git remote add origin https://github.com/<you>/medical-insights-agents.git
+git remote add origin https://github.com/idrisonike-cyber/Medical-Agent.git
 git push -u origin main
 ```
 
 ## Step 1 — deploy (click-through)
 
-After the repo is on GitHub, edit the button URL below to point at **your** repo, then
-click it (or paste the URL in a browser). Render reads `render.yaml` and provisions the
-service automatically.
+Click the button (or paste the URL in a browser). Render reads `render.yaml` and
+provisions the service automatically.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/REPLACE_ME/medical-insights-agents)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/idrisonike-cyber/Medical-Agent)
 
-> Replace `REPLACE_ME/medical-insights-agents` with your `owner/repo`.
+Direct link: <https://render.com/deploy?repo=https://github.com/idrisonike-cyber/Medical-Agent>
+
 > First deploy runs the full Docker build (~3–5 min). When it finishes, Render shows your
-> URL: `https://medical-insights-agents.onrender.com` (name may get a random suffix).
+> URL: `https://medical-agent-xxxx.onrender.com` (name may get a random suffix).
 
 **Manual alternative (no button):** Render dashboard → **New** → **Blueprint** →
 connect your GitHub repo → Render detects `render.yaml` → **Apply**.
