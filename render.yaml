@@ -1,0 +1,15 @@
+# Render Blueprint — deploy the whole app (UI + API) as one Docker web service.
+# Render reads this file when you create a Blueprint from the repo, or via the
+# "Deploy to Render" button in DEPLOY.md. Everything runs in mock mode; no secrets.
+services:
+  - type: web
+    name: medical-insights-agents
+    runtime: docker
+    plan: free                     # free tier: sleeps after inactivity, wakes on request
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health   # returns 200 once the app is up
+    autoDeploy: true               # redeploy on every push to the connected branch
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

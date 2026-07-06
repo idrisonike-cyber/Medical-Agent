@@ -1,0 +1,88 @@
+# =============================================================================
+# Medical Insights Agents — central configuration
+# All thresholds are exposed here (spec §4.7, §5) so behaviour is auditable and
+# tunable without code changes. Comments justify each parameter.
+# =============================================================================
+
+runtime:
+  mock_mode: true            # true => all external tools return canned fixtures (offline, deterministic)
+  checkpointer: sqlite       # sqlite | memory  (LangGraph resumability / audit)
+  checkpoint_path: ".mia_checkpoints.sqlite"
+
+llm:
+  provider: mock             # mock | anthropic  (only 'mock' ships in this cut; see AbstractLLM)
+  judge_temperature: 0.0     # G4 grounding + Critic run at temp 0 for reproducibility
+  repair_temperature: 0.0    # SchemaRepairAgent must be deterministic
+  model: "claude-haiku-4-5"  # documented target when provider=anthropic
+
+envelope:
+  schema_version: "1.0.0"
+  repair_max_attempts: 2     # spec §2: max 2 coercion attempts then dead-letter
+
+guardrails:
+  enabled: [g1, g2, g3, g4, g5]   # toggle individual gates for testing/degradation
+  g1_schema:
+    # Plausible physiological ranges — values outside are flagged, not silently trusted.
+    lab_ranges:
+      heart_rate_bpm: [20, 300]
+      systolic_bp_mmhg: [50, 300]
+      diastolic_bp_mmhg: [20, 200]
+      glucose_mgdl: [10, 1500]
+      potassium_mmoll: [1.0, 9.0]
+      spo2_pct: [40, 100]
+  g2_phi:
+    # HIPAA Safe Harbor: external tool calls / insurer payloads MUST be de-identified.
+    block_external_if_phi: true
+    ner_backend: regex        # regex | presidio  (presidio is a drop-in upgrade)
+  g3_safety:
+    block_diagnostic_language: true
+    block_dosage_directives: true
+    escalate_on_red_flags: true
+  g4_grounding:
+    # Every clinical claim needs >=1 evidence item. If more than this fraction of
+    # claims are unsupported and stripped, bounce the work back to Reasoning.
+    max_stripped_fraction: 0.30
+    numeric_tolerance_pct: 5.0   # numeric claims must match source within 5%
+  g5_audience:
+    patient:
+      max_reading_grade: 8.0     # ~8th-grade target (spec §3.3); FK grade level
+      require_disclaimer: true
+    insurer:
+      allow_direct_identifiers: false   # zero direct identifiers (spec §8)
+    hospital:
+      require_codes: true               # coding completeness
+
+rag:
+  chunking:
+    # Structure-aware hierarchical chunking (spec §4). NOT naive fixed-size.
+    parent_target_tokens: 1800     # section-level parents (1500-2000 range)
+    parent_max_tokens: 2000
+    child_target_tokens: 320       # semantic children (250-400 range)
+    child_overlap_pct: 0.12        # 10-15% overlap for context continuity
+    semantic_breakpoint_percentile: 95  # split where adjacent-sentence cosine drops below the 95th pct
+    tokens_per_word: 1.3           # rough token estimate for offline mock (no tokenizer dep)
+  retrieval:
+    dense_top_k: 50
+    sparse_top_k: 50
+    rrf_k: 60                       # Reciprocal Rank Fusion constant
+    rerank_top_n: 8                 # cross-encoder top-50 -> top-8
+    stale_after_days: 1095          # demote sources older than ~3 years
+
+memory:
+  episodic_backend: memory         # memory | postgres
+  audit_backend: memory            # memory | postgres  (append-only)
+  # Re-identification map + raw PHI readable ONLY by these layers (policy enforced in MemoryRouter).
+  phi_readable_layers: [perception, action]
+
+hitl:
+  # Pause the graph for clinician review at every escalation and at a random QA
+  # sample of otherwise-clean runs (spec §9). Sampling is deterministic per thread.
+  qa_sample_rate: 0.05
+
+compliance:
+  jurisdiction_default: "US-HIPAA"
+  non_diagnostic_disclaimer: >
+    This information is for general education and is not a medical diagnosis or
+    treatment. It is decision support only, not a medical device. Always talk to
+    a qualified clinician about your health. If this is an emergency, call your
+    local emergency number.

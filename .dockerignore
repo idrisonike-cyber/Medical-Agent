@@ -1,0 +1,23 @@
+# Keep the build context small and reproducible.
+.git/
+**/__pycache__/
+**/*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Frontend build artefacts / deps (rebuilt inside the image)
+webui/node_modules/
+webui/dist/
+webui/.vite/
+
+# Local runtime state (recreated at runtime)
+*.sqlite
+.mia_*
+evals/reports/
+
+# Secrets / local config — never bake into an image
+.env
+.env.*
