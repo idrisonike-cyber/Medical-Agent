@@ -10,6 +10,13 @@
 
 > 🔗 **Live demo:** https://medical-insights-agents.onrender.com &nbsp;·&nbsp; free-tier: first load after ~15 min idle takes 30–60s to wake. Mock data only.
 
+### 📊 Tech-stack deck
+
+[<img src="docs/deck-thumb.png" alt="Tech-stack deck — title slide" width="480">](docs/Medical_Insights_Agents_Tech_Stack.pdf)
+
+A 16-slide walkthrough of the full stack — architecture, guardrails, API, deployment.
+&nbsp;[**PDF**](docs/Medical_Insights_Agents_Tech_Stack.pdf) · [**PPTX**](docs/Medical_Insights_Agents_Tech_Stack.pptx) (regenerate with `python scripts/make_deck.py`)
+
 A production-grade, multi-agent system that turns raw medical data into personalised,
 plain-language insights for three stakeholders — **patients** (lifestyle guidance),
 **insurers** (risk & utilisation summaries), and **hospitals** (clinical decision
